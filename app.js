@@ -169,6 +169,7 @@ function render() {
   else { go('#/'); return; }
   if (r.name === 'map' && S.editing) bindEditor();
   window.scrollTo(0, sy);
+  const oc = $('#catbar .on'); if (oc) { const bar = $('#catbar'); bar.scrollLeft = oc.offsetLeft - bar.clientWidth / 2 + oc.clientWidth / 2; }
 }
 
 /* ---------- Welcome ---------- */
@@ -645,6 +646,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 setInterval(() => { if (route().name === 'cucina') softRender(); }, 20000);
 setInterval(() => { if (document.visibilityState === 'visible') loadAll(); }, 60000);
 
+S.editing = !!route().edit;
 render();
 loadAll();
 subscribe();
